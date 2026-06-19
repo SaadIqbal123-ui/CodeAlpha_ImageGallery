@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoGallery — Premium Interactive Image Gallery</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background glow elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="app-container">
+        <!-- Brand Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                NEO<span>GALLERY</span>
+            </div>
+            <button class="theme-toggle" id="themeToggleBtn" aria-label="Toggle light/dark theme">
+                <!-- Sun Icon -->
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <!-- Moon Icon -->
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Category Filters -->
+        <nav class="filter-container">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="nature">Nature</button>
+            <button class="filter-btn" data-filter="architecture">Architecture</button>
+            <button class="filter-btn" data-filter="space">Space</button>
+            <button class="filter-btn" data-filter="abstract">Abstract</button>
+        </nav>
+
+        <!-- Gallery Grid -->
+        <main class="gallery-grid" id="galleryGrid">
+            <!-- Nature 1 -->
+            <div class="gallery-card" data-category="nature">
+                <img src="assets/nature_forest.png" alt="Misty Sunrise Forest" loading="lazy">
+                <div class="card-overlay">
+                    <span class="card-tag">Nature</span>
+                    <h3 class="card-title">Misty Sunrise Forest</h3>
+                    <button class="expand-btn" aria-label="View Fullscreen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Nature 2 -->
+            <div class="gallery-card" data-category="nature">
+                <img src="assets/nature_mountain.png" alt="Snow Alpine Peak" loading="lazy">
+                <div class="card-overlay">
+                    <span class="card-tag">Nature</span>
+                    <h3 class="card-title">Alpine Lake Peak</h3>
+                    <button class="expand-btn" aria-label="View Fullscreen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Architecture 1 -->
+            <div class="gallery-card" data-category="architecture">
+                <img src="assets/architecture_modern.png" alt="Modernist Glass Villa" loading="lazy">
+                <div class="card-overlay">
+                    <span class="card-tag">Architecture</span>
+                    <h3 class="card-title">Modernist Glass Villa</h3>
+                    <button class="expand-btn" aria-label="View Fullscreen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Architecture 2 -->
+            <div class="gallery-card" data-category="architecture">
+                <img src="assets/architecture_cyberpunk.png" alt="Neon Tokyo Alleyway" loading="lazy">
+                <div class="card-overlay">
+                    <span class="card-tag">Architecture</span>
+                    <h3 class="card-title">Neon Tokyo Alley</h3>
+                    <button class="expand-btn" aria-label="View Fullscreen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Space 1 -->
+            <div class="gallery-card" data-category="space">
+                <img src="assets/space_nebula.png" alt="Cosmic Purple Nebula" loading="lazy">
+                <div class="card-overlay">
+                    <span class="card-tag">Space</span>
+                    <h3 class="card-title">Orion Stardust Nebula</h3>
+                    <button class="expand-btn" aria-label="View Fullscreen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Space 2 -->
+            <div class="gallery-card" data-category="space">
+                <img src="assets/space_astronaut.png" alt="Astronaut Floating Orbit" loading="lazy">
+                <div class="card-overlay">
+                    <span class="card-tag">Space</span>
+                    <h3 class="card-title">Orbital Earth Explorer</h3>
+                    <button class="expand-btn" aria-label="View Fullscreen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Abstract 1 -->
+            <div class="gallery-card" data-category="abstract">
+                <img src="assets/abstract_fluids.png" alt="Swirling Liquid Gradients" loading="lazy">
+                <div class="card-overlay">
+                    <span class="card-tag">Abstract</span>
+                    <h3 class="card-title">Gold Marble Fluids</h3>
+                    <button class="expand-btn" aria-label="View Fullscreen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Abstract 2 -->
+            <div class="gallery-card" data-category="abstract">
+                <img src="assets/abstract_neon.png" alt="Overlapping Geometric Neon" loading="lazy">
+                <div class="card-overlay">
+                    <span class="card-tag">Abstract</span>
+                    <h3 class="card-title">Cyber Geometric Lines</h3>
+                    <button class="expand-btn" aria-label="View Fullscreen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Fullscreen Lightbox Modal -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+        <!-- Close Button -->
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">&times;</button>
+        
+        <!-- Navigation arrows -->
+        <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Previous Slide">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+        </button>
+        <button class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Next Slide">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+        </button>
+
+        <!-- Lightbox Content -->
+        <div class="lightbox-wrapper">
+            <div class="lightbox-content">
+                <img class="lightbox-img" id="lightboxImg" src="" alt="">
+            </div>
+
+            <!-- Lightbox Control and Caption Panel -->
+            <div class="lightbox-panel">
+                <div class="panel-left">
+                    <button class="slideshow-btn" id="slideshowToggle" aria-label="Start Slideshow">
+                        <!-- Play Icon -->
+                        <svg class="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                        <!-- Pause Icon -->
+                        <svg class="pause-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                            <rect x="6" y="4" width="4" height="16"/>
+                            <rect x="14" y="4" width="4" height="16"/>
+                        </svg>
+                    </button>
+                    <div class="caption-details">
+                        <span class="caption-tag" id="lightboxCategory">Nature</span>
+                        <h2 class="caption-title" id="lightboxTitle">Misty Sunrise Forest</h2>
+                    </div>
+                </div>
+                <div class="panel-right">
+                    <span class="lightbox-counter" id="lightboxCounter">1 of 8</span>
+                </div>
+                <!-- Autoplay Timer Progress Bar -->
+                <div class="timer-progress" id="timerProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Logic script -->
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,666 @@
+/* Custom Design Tokens & Variables */
+:root[data-theme="dark"] {
+    --bg-gradient: linear-gradient(135deg, #0b081c 0%, #130f28 100%);
+    --card-bg: rgba(20, 16, 40, 0.45);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-shadow: rgba(0, 0, 0, 0.5);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.5);
+    
+    --filter-btn-bg: rgba(255, 255, 255, 0.04);
+    --filter-btn-hover: rgba(255, 255, 255, 0.1);
+    --filter-btn-active-bg: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
+    --filter-btn-active-text: #ffffff;
+    
+    --tag-bg: rgba(139, 92, 246, 0.15);
+    --tag-text: #c084fc;
+    
+    --lightbox-bg: rgba(8, 6, 18, 0.9);
+    --lightbox-panel-bg: rgba(20, 16, 40, 0.6);
+    --progress-color: #d946ef;
+    --logo-glow: rgba(139, 92, 246, 0.5);
+}
+
+:root[data-theme="light"] {
+    --bg-gradient: linear-gradient(135deg, #f0f4f9 0%, #dae2eb 100%);
+    --card-bg: rgba(255, 255, 255, 0.4);
+    --card-border: rgba(255, 255, 255, 0.5);
+    --card-shadow: rgba(15, 23, 42, 0.06);
+    --text-primary: #1e1b4b;
+    --text-secondary: rgba(30, 27, 75, 0.6);
+    
+    --filter-btn-bg: rgba(255, 255, 255, 0.6);
+    --filter-btn-hover: rgba(255, 255, 255, 0.9);
+    --filter-btn-active-bg: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    --filter-btn-active-text: #ffffff;
+    
+    --tag-bg: rgba(59, 130, 246, 0.1);
+    --tag-text: #2563eb;
+    
+    --lightbox-bg: rgba(240, 244, 249, 0.95);
+    --lightbox-panel-bg: rgba(255, 255, 255, 0.75);
+    --progress-color: #2563eb;
+    --logo-glow: rgba(59, 130, 246, 0.3);
+}
+
+/* Global resets */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    position: relative;
+    overflow-x: hidden;
+    transition: background 0.5s ease;
+}
+
+/* Floating background blobs */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 0;
+    opacity: 0.45;
+    animation: float 25s infinite ease-in-out alternate;
+}
+
+.blob-1 {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, rgba(139, 92, 246, 0) 70%);
+    top: 5%;
+    left: -5%;
+}
+
+.blob-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(217, 70, 239, 0.2) 0%, rgba(217, 70, 239, 0) 70%);
+    bottom: 10%;
+    right: -5%;
+    animation-delay: -7s;
+}
+
+.blob-3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, rgba(59, 130, 246, 0) 70%);
+    top: 40%;
+    left: 45%;
+    animation-delay: -14s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(50px, -60px) scale(1.1); }
+    100% { transform: translate(-30px, 30px) scale(0.9); }
+}
+
+/* Core Container layout */
+.app-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+/* Header elements */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 24px;
+}
+
+.header-logo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+}
+
+.header-logo span {
+    color: #8b5cf6;
+    text-shadow: 0 0 12px var(--logo-glow);
+    transition: color 0.5s ease;
+}
+
+:root[data-theme="light"] .header-logo span {
+    color: #2563eb;
+}
+
+/* Theme Toggle button */
+.theme-toggle {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    outline: none;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+.theme-toggle svg {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+}
+
+/* Theme active icons switcher */
+:root[data-theme="dark"] .sun-icon {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+}
+:root[data-theme="dark"] .moon-icon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0);
+}
+
+:root[data-theme="light"] .sun-icon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0);
+}
+:root[data-theme="light"] .moon-icon {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+}
+
+/* Filter controls bar */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-btn {
+    border: 1px solid var(--card-border);
+    background: var(--filter-btn-bg);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    outline: none;
+}
+
+.filter-btn:hover {
+    background: var(--filter-btn-hover);
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: var(--filter-btn-active-bg);
+    color: var(--filter-btn-active-text);
+    border-color: transparent;
+    box-shadow: 0 8px 16px var(--logo-glow);
+}
+
+/* Gallery Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 24px;
+}
+
+/* Gallery cards */
+.gallery-card {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 12px 24px var(--card-shadow);
+    aspect-ratio: 4 / 3.3;
+    cursor: pointer;
+    animation: cardAppear 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.gallery-card.hidden {
+    display: none !important;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.gallery-card:hover img {
+    transform: scale(1.08);
+}
+
+/* Card details glass overlay */
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 18px 20px;
+    background: rgba(15, 12, 30, 0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+}
+
+:root[data-theme="light"] .card-overlay {
+    background: rgba(255, 255, 255, 0.45);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.gallery-card:hover .card-overlay {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.card-tag {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+}
+
+.card-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    padding-right: 32px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.expand-btn {
+    position: absolute;
+    right: 20px;
+    bottom: 18px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+    outline: none;
+}
+
+.expand-btn:hover {
+    transform: scale(1.15);
+}
+
+.expand-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Fullscreen Lightbox */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--lightbox-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.lightbox.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Lightbox close button */
+.lightbox-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 2.8rem;
+    font-weight: 300;
+    cursor: pointer;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.3s ease, transform 0.3s ease;
+    z-index: 1010;
+    outline: none;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: rotate(90deg);
+}
+
+:root[data-theme="light"] .lightbox-close:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* Lightbox navigation arrows */
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 1005;
+    outline: none;
+}
+
+.lightbox-arrow:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-50%) scale(1.08);
+}
+
+:root[data-theme="light"] .lightbox-arrow {
+    background: rgba(255, 255, 255, 0.7);
+}
+:root[data-theme="light"] .lightbox-arrow:hover {
+    background: #ffffff;
+}
+
+.lightbox-arrow svg {
+    width: 24px;
+    height: 24px;
+}
+
+.lightbox-prev {
+    left: 32px;
+}
+
+.lightbox-next {
+    right: 32px;
+}
+
+/* Lightbox Content Layout */
+.lightbox-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 800px;
+    height: 80%;
+    padding: 0 24px;
+    gap: 24px;
+}
+
+.lightbox-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+}
+
+.lightbox-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+    transform: scale(0.95);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+}
+
+.lightbox.active .lightbox-img {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Lightbox Control & Caption Panel */
+.lightbox-panel {
+    position: relative;
+    width: 100%;
+    background: var(--lightbox-panel-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 30px var(--card-shadow);
+    overflow: hidden;
+}
+
+.panel-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* Slideshow autoplay toggle */
+.slideshow-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--filter-btn-active-bg);
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 12px var(--logo-glow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+}
+
+.slideshow-btn:hover {
+    transform: scale(1.05);
+}
+
+.slideshow-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.caption-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.caption-tag {
+    align-self: flex-start;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+}
+
+.caption-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.panel-right {
+    display: flex;
+    align-items: center;
+}
+
+.lightbox-counter {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* Autoplay slideshow progress bar */
+.timer-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: var(--progress-color);
+    box-shadow: 0 0 8px var(--progress-color);
+}
+
+/* Active running animation state for progress bar */
+.timer-progress.running {
+    width: 100%;
+    transition: width 3s linear;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+    .lightbox-arrow {
+        width: 46px;
+        height: 46px;
+    }
+    .lightbox-prev {
+        left: 16px;
+    }
+    .lightbox-next {
+        right: 16px;
+    }
+    .lightbox-wrapper {
+        height: 75%;
+    }
+}
+
+@media (max-width: 600px) {
+    .app-container {
+        padding: 24px 16px;
+        gap: 24px;
+    }
+    .filter-container {
+        gap: 8px;
+    }
+    .filter-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 16px;
+    }
+    .lightbox-arrow {
+        position: fixed;
+        bottom: 24px;
+        top: auto;
+        transform: none;
+    }
+    .lightbox-arrow:hover {
+        transform: scale(1.05);
+    }
+    .lightbox-prev {
+        left: 24px;
+    }
+    .lightbox-next {
+        right: 24px;
+    }
+    .lightbox-close {
+        top: 16px;
+        right: 16px;
+        width: 40px;
+        height: 40px;
+        font-size: 2.2rem;
+    }
+    .lightbox-panel {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px;
+    }
+    .panel-right {
+        align-self: flex-end;
+    }
+    .lightbox-wrapper {
+        height: 70%;
+        gap: 16px;
+    }
+}
